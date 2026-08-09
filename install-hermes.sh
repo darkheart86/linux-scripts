@@ -96,7 +96,7 @@ runuser -u "$HERMES_USER" -- env \
     USER="$HERMES_USER" \
     LOGNAME="$HERMES_USER" \
     PATH="/usr/local/bin:/usr/bin:/bin:$HERMES_HOME/.local/bin" \
-    bash -c 'cd "$HOME" && exec bash "$1" --skip-setup' _ "$TMP_INSTALLER"kip-setup
+    bash -c 'cd "$HOME" && exec bash "$1" --skip-setup' _ "$TMP_INSTALLER"
 
 HERMES_BIN="$HERMES_HOME/.local/bin/hermes"
 
