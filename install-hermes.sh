@@ -90,11 +90,13 @@ log "Instalando Hermes para o usuário '$HERMES_USER'..."
 # --skip-setup evita o wizard interativo. A configuração do modelo/provider
 # será feita depois, por exemplo apontando para o LM Studio.
 runuser -u "$HERMES_USER" -- env \
+    -u VIRTUAL_ENV \
+    -u CONDA_PREFIX \
     HOME="$HERMES_HOME" \
     USER="$HERMES_USER" \
     LOGNAME="$HERMES_USER" \
     PATH="/usr/local/bin:/usr/bin:/bin:$HERMES_HOME/.local/bin" \
-    bash "$TMP_INSTALLER" --skip-setup
+    bash -c 'cd "$HOME" && exec bash "$1" --skip-setup' _ "$TMP_INSTALLER"kip-setup
 
 HERMES_BIN="$HERMES_HOME/.local/bin/hermes"
 
